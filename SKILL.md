@@ -1,6 +1,6 @@
 ---
 name: resume-screening
-description: Screen and evaluate batches of resumes against a job description for HR. Use when the user provides a JD (or role requirements) plus one or more resumes (PDF, DOCX, TXT, or image resumes) and wants structured screening: hard-gate checks, evidence-based dimension scoring, job-stability assessment, risk flags, a ranked overview, per-candidate review cards, phone-screen checklists, and interview questions. Produces a report in a fixed HR decision format. Judgments must quote the resume text as evidence; anything not stated in a resume is marked "not mentioned" and never inferred.
+description: "Screen and evaluate batches of resumes against a job description for HR. Use when the user provides a JD plus one or more resumes (PDF, DOCX, TXT, or image resumes) and wants structured screening with hard-gate checks, evidence-based dimension scoring, job-stability assessment, risk flags, a ranked overview, per-candidate review cards, phone-screen checklists, and interview questions. Every judgment must quote the resume text as evidence. Anything not stated in a resume is marked as not mentioned and never inferred."
 ---
 
 # Resume Screening
