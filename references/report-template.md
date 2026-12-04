@@ -1,6 +1,6 @@
-# Report Spec — Slim DOCX Report
+# Report Spec — Slim XLSX Report
 
-The report is a .docx file rendered by `scripts/build_report.py` from a JSON data file. Never deliver the report as Markdown text. Keep it slim: three parts only, no content repeated between parts.
+The report is a styled .xlsx workbook rendered by `scripts/build_report_xlsx.py` from a JSON data file (sheets: 总览 / 候选人卡 / 面试汇总）. Never deliver the report as Markdown text. Keep it slim: three parts only, no content repeated between parts. (`scripts/build_report.py` renders the same JSON to DOCX when a Word file is explicitly requested.)
 
 ## Part 1 — Overview (HR decision page)
 
@@ -38,7 +38,7 @@ Table: candidate → must-ask questions. Plus batch notes (uniform probe for a b
 
 Closing note (printed by the builder): the report contains personal data for internal hiring use only; personal information such as marital status is recorded as stated and never scored; the report recommends, humans decide.
 
-## JSON schema for build_report.py
+## JSON schema for the report builders
 
 Top level:
 

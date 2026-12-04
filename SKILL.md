@@ -80,13 +80,13 @@ Gap thresholds (from the Step 2 timeline table; internal and trailing gaps count
 
 Run the timeline check separately: total-years consistency, overlapping projects, gaps. List every contradiction as its own line.
 
-### Step 6 — Produce the report as a DOCX file
+### Step 6 — Produce the report as an XLSX file
 
-The deliverable is a .docx file, never Markdown text in the chat. Assemble the report data as JSON following the schema in `references/report-template.md`, then render it:
+The deliverable is a styled .xlsx workbook, never Markdown text in the chat. Assemble the report data as JSON following the schema in `references/report-template.md`, then render it:
 
-    python3 scripts/build_report.py report-data.json 简历评估报告.docx
+    python3 scripts/build_report_xlsx.py report-data.json 简历评估报告.xlsx
 
-(Requires Python 3 with python-docx; if unavailable, install it or tell the user instead of falling back to Markdown.)
+(Requires Python 3 with openpyxl; if unavailable, install it or tell the user instead of falling back to Markdown. A DOCX renderer, `scripts/build_report.py` with python-docx, is included for users who explicitly ask for a Word file; the workbook is the default.)
 
 Keep the report slim — HR reads it to make decisions, not to study. Exactly three parts:
 
