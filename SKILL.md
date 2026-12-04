@@ -39,6 +39,15 @@ For every resume, extract exactly these fields; write "not mentioned" for anythi
 
 Read the full resume, including project sections. Do not skim only the summary.
 
+Then build the timeline mechanically, in writing, before any judgment:
+
+- List every segment (education and employment) with start and end in year–month form. If a date is given as a year only, note the assumption you used.
+- Compute every gap between consecutive segments, in months.
+- Compute the trailing gap: from the end of the most recent segment to the screening date. If the latest segment has already ended (no "present" role), a trailing gap exists even though no later segment bounds it — this is the most commonly missed gap; always compute it explicitly. A candidate whose last job ended two years ago has a roughly two-year gap, and it must appear in the report.
+- Sum the segment durations and compare against the claimed total years of experience.
+
+Write this timeline table into the candidate's card. Assess stability and timelines only from this table, never from a general impression of the resume.
+
 ### Step 3 — Hard gates and vetoes first
 
 Check hard gates before scoring. A candidate who fails a hard gate is not scored in detail; record which gate failed and stop there. Check veto items (especially timeline consistency: stated total years vs. job history vs. file name vs. overlapping "present" projects). Every contradiction found goes into the timeline check, verbatim.
@@ -56,6 +65,12 @@ Assess job stability only from checkable facts, and always state the basis in on
 - Stable signals: single tenure ≥ 2 years, few job changes, no gaps (or explained gaps), career moves with a coherent thread.
 - Unstable signals: average tenure < 1.5 years, frequent industry switches, gaps > 3 months unexplained, abnormally many overlapping "present" projects.
 - If the resume does not contain enough trajectory detail, the verdict is "to verify" — never force a judgment. "To verify" items go to the phone-screen checklist (ask about reasons for leaving each job).
+
+Gap thresholds (from the Step 2 timeline table; internal and trailing gaps count the same):
+
+- Any gap over 3 months must be listed in the timeline check and named in the stability basis.
+- A gap over 6 months with no explanation in the resume caps the stability verdict at "to verify" and sets risk to at least Medium.
+- A gap over 12 months with no explanation in the resume sets risk to High and the recommended action to phone-check first, regardless of dimension scores.
 
 Run the timeline check separately: total-years consistency, overlapping projects, gaps. List every contradiction as its own line.
 

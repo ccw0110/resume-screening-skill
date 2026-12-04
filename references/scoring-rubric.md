@@ -37,10 +37,18 @@ Use this preset when screening AI engineer / agent roles; it extends the generic
 
 ## Job stability — judgment criteria
 
+Judge only from the timeline table built in Step 2 of the skill (every segment with year–month start/end, every gap computed, including the trailing gap from the last segment's end to the screening date).
+
 - Stable: single tenure ≥ 2 years; few job changes relative to total years; no gaps, or gaps with stated reasons; direction changes with a coherent thread.
 - Unstable: average tenure < 1.5 years; frequent industry switches; gaps > 3 months unexplained; abnormally many overlapping "present" projects.
 - To verify: the resume lacks per-job dates or trajectory detail. Say what is missing; do not guess.
 - Always write the verdict with its basis in one phrase, e.g. "Stable — 3 years at one employer, no gaps" or "To verify — per-job tenure not stated".
+
+Gap thresholds (internal and trailing gaps count the same):
+
+- Gap > 3 months: must be listed in the timeline check and named in the stability basis.
+- Gap > 6 months, unexplained in the resume: stability verdict capped at "to verify"; risk at least Medium.
+- Gap > 12 months, unexplained in the resume: risk High; recommended action is phone-check first, regardless of dimension scores. Example: last job ended in 2024 and nothing since — that is a gap of well over a year and must be flagged, not passed over.
 
 ## Risk levels
 

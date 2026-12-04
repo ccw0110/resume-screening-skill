@@ -51,7 +51,7 @@ Fixed order:
 1. HR quick view (section 2 above)
 2. Info card: education/school; expected salary; start date; marital status (resume-stated only, record only — never scored); source channel; pipeline status
 3. Career trajectory & stability: per-job rows (start–end / employer / title), gaps flagged; stability verdict with its basis in facts, or "to verify"
-4. Timeline check: every contradiction as its own line (total-years mismatch, overlapping projects, gaps)
+4. Timeline check: first the segment table (every education/employment segment, year–month start and end, duration), then every gap in months — between segments and the trailing gap from the last segment's end to the screening date — then every contradiction as its own line (total-years mismatch, overlapping projects). A gap that is not in this table does not count as checked.
 5. Conclusion: 2–3 sentences — strongest point, fit with the role, main weakness
 6. Dimension scores: one row per dimension — score + quoted evidence with source location; "no direct evidence" where absent
 7. Doubts: one per line, each with how it will be checked
