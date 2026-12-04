@@ -1,0 +1,49 @@
+# Scoring Rubric
+
+## Generic core dimensions (always include)
+
+| Dimension | What it measures | Checkable signals in a resume |
+|---|---|---|
+| Business understanding | Depth of domain understanding; turning business pain points into solutions | Number of distinct domains delivered, domain knowledge (finance/law/operations…), requirement-translation detail |
+| Communication & collaboration | Cross-team collaboration, requirement communication, mentoring | Cross-department work, leading projects, mentoring others |
+| Learning ability | Speed and continuity of picking up new technology | Current tech stack, explicit frontier-following, career transitions, certifications |
+| Professional depth | Depth in the role's core craft (role-specific signals from the JD) | Architecture/method detail, end-to-end ownership, hard problems solved |
+| Job stability | Continuity of tenure and retention outlook | Single-tenure length, job-change frequency, gaps, industry/direction switches, project continuity |
+
+Add 2–4 role-specific dimensions derived from the JD (Step 1 of the skill). Score every dimension 1–5.
+
+## Preset: AI / Agent roles (9 dimensions)
+
+Use this preset when screening AI engineer / agent roles; it extends the generic core.
+
+| Dimension | What it measures | Checkable signals |
+|---|---|---|
+| Business understanding | As generic core | Cross-domain deliveries, domain knowledge, requirement translation |
+| Communication & collaboration | As generic core | Cross-department collaboration, project leadership |
+| Learning ability | As generic core | Latest stack, frontier-following statements, transitions, certifications |
+| Agent understanding | Systematic grasp of agent architecture, orchestration, memory, tools | Multi-agent design, routing/orchestration, structured state, task-object design |
+| Agent stability | Hallucination guards, failure recovery, human fallback, idempotency, rate limiting | Checkpoints, timeout/retry, human takeover, idempotency keys, degradation paths |
+| Accuracy | Retrieval/generation quality and evaluation loops | Quantified metrics with basis, evaluation sets, trace IDs, bad-case attribution |
+| Configuration agility | Speed of configuring/reusing capabilities | Low-code/config engines, rule engines, standardized tool protocols, prompt templates |
+| Innovation | Original methods or non-standard solutions | Self-designed architecture, creative optimization paths, papers/open source/shipped work |
+| Job stability | As generic core | Tenure, job changes, gaps, direction switches |
+
+## Scoring rules
+
+- Every score needs a quoted excerpt with its source location. No evidence → "no direct evidence", scored low or "to verify".
+- Numbers count only with definition + scale (test-set size, judging method). Bare result numbers are doubts, not credit.
+- Self-evaluation sections ("personal strengths", adjectives) are the weakest evidence; weight concrete project detail over them.
+- Never score from a resume: integrity/red-line behavior, spoken expression and logic, layered troubleshooting, process decomposition, true personal share of team results, the basis behind claimed numbers. These go to "to verify in interview".
+
+## Job stability — judgment criteria
+
+- Stable: single tenure ≥ 2 years; few job changes relative to total years; no gaps, or gaps with stated reasons; direction changes with a coherent thread.
+- Unstable: average tenure < 1.5 years; frequent industry switches; gaps > 3 months unexplained; abnormally many overlapping "present" projects.
+- To verify: the resume lacks per-job dates or trajectory detail. Say what is missing; do not guess.
+- Always write the verdict with its basis in one phrase, e.g. "Stable — 3 years at one employer, no gaps" or "To verify — per-job tenure not stated".
+
+## Risk levels
+
+- High: integrity doubts — timeline contradictions, numbers without any stated basis, overlapping "present" projects that cannot all be full-time.
+- Medium: expected salary likely over budget, employment gaps, partial direction match, thin resume (e.g., image-only) that limits verification.
+- Low: none of the above.

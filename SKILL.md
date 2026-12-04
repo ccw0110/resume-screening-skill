@@ -1,0 +1,81 @@
+---
+name: resume-screening
+description: Screen and evaluate batches of resumes against a job description for HR. Use when the user provides a JD (or role requirements) plus one or more resumes (PDF, DOCX, TXT, or image resumes) and wants structured screening: hard-gate checks, evidence-based dimension scoring, job-stability assessment, risk flags, a ranked overview, per-candidate review cards, phone-screen checklists, and interview questions. Produces a report in a fixed HR decision format. Judgments must quote the resume text as evidence; anything not stated in a resume is marked "not mentioned" and never inferred.
+---
+
+# Resume Screening
+
+Screen a batch of resumes against one job description and produce an HR-ready evaluation report. The hiring decision always stays with the human; this skill produces recommendations with evidence, never automatic rejections.
+
+## Inputs
+
+- A job description or role brief. If the user only names a role, ask for the JD or the hard requirements before screening.
+- One or more resumes: PDF, DOCX, TXT, or image files (read image resumes via OCR).
+- Optional: salary budget, headcount, interview capacity. If a salary budget is not given, mark salary checks as "to confirm" instead of guessing.
+
+## Workflow
+
+### Step 1 — Set the standard from the JD (confirm before screening)
+
+Extract from the JD and present to the user for confirmation:
+
+- Hard gates: education minimum, years-of-experience minimum, work location, salary budget cap, start-date requirement, must-have skills/certifications.
+- Scoring dimensions: derive 6–9 dimensions from the JD. Always include the generic core (business understanding, communication & collaboration, learning ability, professional depth, job stability) plus role-specific dimensions from the JD. A worked preset for AI/Agent roles is in `references/scoring-rubric.md`.
+- Veto items: conditions that end consideration regardless of score (e.g., core direction completely mismatched, timeline that cannot be reconciled).
+
+Do not start scoring until the user confirms the gates and dimensions. If the user says "just run it", use the JD as-is and state the gates you assumed at the top of the report.
+
+### Step 2 — Parse each resume into a fixed info card
+
+For every resume, extract exactly these fields; write "not mentioned" for anything absent:
+
+- Name, target direction, total years of experience
+- Education / school
+- Current city / expected city
+- Expected salary, earliest start date
+- Marital status — record only what the resume itself states; see Hard Rules
+- Career trajectory: one row per job (start–end, employer, title); flag employment gaps explicitly
+- Source channel, if known
+
+Read the full resume, including project sections. Do not skim only the summary.
+
+### Step 3 — Hard gates and vetoes first
+
+Check hard gates before scoring. A candidate who fails a hard gate is not scored in detail; record which gate failed and stop there. Check veto items (especially timeline consistency: stated total years vs. job history vs. file name vs. overlapping "present" projects). Every contradiction found goes into the timeline check, verbatim.
+
+### Step 4 — Score dimensions with evidence
+
+Score each dimension on a 5-point scale. Every score must be backed by a quoted excerpt from the resume (「」quotes) with its source location (section or project name). A dimension with no evidence in the resume is marked "no direct evidence" and scored low or "to verify" — never scored from impression or from the candidate's self-evaluation alone.
+
+Numbers count only when both the metric's definition and its scale are given (e.g., accuracy with test-set size and method). A bare result number (100% accuracy, 95% interception) is flagged as a doubt, not credited.
+
+### Step 5 — Job stability and timeline check
+
+Assess job stability only from checkable facts, and always state the basis in one phrase:
+
+- Stable signals: single tenure ≥ 2 years, few job changes, no gaps (or explained gaps), career moves with a coherent thread.
+- Unstable signals: average tenure < 1.5 years, frequent industry switches, gaps > 3 months unexplained, abnormally many overlapping "present" projects.
+- If the resume does not contain enough trajectory detail, the verdict is "to verify" — never force a judgment. "To verify" items go to the phone-screen checklist (ask about reasons for leaving each job).
+
+Run the timeline check separately: total-years consistency, overlapping projects, gaps. List every contradiction as its own line.
+
+### Step 6 — Produce the report
+
+Write the report exactly in the structure of `references/report-template.md`:
+
+1. Overview (HR decision page): one row per candidate — rank, name, direction, years, marital status (as stated / "not mentioned"), overall score, tier, risk level, job stability (verdict + one-phrase basis), recommended action.
+2. Per-candidate HR quick view: hard-gate checklist (pass / fail / not mentioned per gate), risk flags, recommended action.
+3. Per-candidate review card: info card, trajectory & stability, timeline check, dimension scores with evidence, doubts, phone-screen checklist, must-ask interview questions.
+4. Interview summary: must-ask questions per finalist, plus any dimension that was weak across the whole batch and needs a uniform interview probe.
+
+Tiers: Must interview ≥ 4.3 | Worth interviewing 4.0–4.2 | Backup 3.4–3.9 | General ≤ 3.5 | Not recommended = hard-gate failure or core-direction mismatch. Adjust the bands per role if the user asks, but keep one band set for the whole batch.
+
+Risk levels: High = integrity doubts (timeline contradictions, numbers without basis); Medium = salary over budget, gaps, weak match; Low = no obvious risk.
+
+## Hard rules
+
+- Evidence only. Every judgment quotes the resume. What is not in the resume is "not mentioned"; never infer, complete, or assume.
+- Personal information such as marital status and age is recorded only as the resume states it. It is never scored, never affects stability judgments, tiers, or recommendations.
+- Items a resume cannot judge — integrity/red-line behavior, spoken expression and logic, layered troubleshooting, process decomposition, true personal share of team results, the basis behind claimed numbers — are never scored at screening. List them as "to verify in interview".
+- The report recommends; the human decides. Never present a screening result as an automatic rejection.
+- When writing examples or samples, use fictional candidates only. Never put real candidates' names or details into reusable templates.
