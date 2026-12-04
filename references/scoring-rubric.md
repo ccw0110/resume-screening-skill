@@ -28,6 +28,20 @@ Use this preset when screening AI engineer / agent roles; it extends the generic
 | Innovation | Original methods or non-standard solutions | Self-designed architecture, creative optimization paths, papers/open source/shipped work |
 | Job stability | As generic core | Tenure, job changes, gaps, direction switches |
 
+## Score anchors (what each number means)
+
+- 5 — Resume shows end-to-end ownership with concrete method and scale: architecture or process detail, quantified results with definition and scale, personally attributable delivery.
+- 4 — Solid, specific evidence of doing this work, minor gaps in depth or scale.
+- 3 — The work is mentioned with some specifics, but shallow, partial, or mostly as a participant rather than an owner.
+- 2 — Only skill-list mentions or vague claims; no project detail behind them.
+- 1 — Absent, or the resume contradicts the claim.
+- "To verify" — the resume does not contain enough readable material to judge (including parse-limited resumes). Not a number; excluded from the overall.
+
+## Overall score and tiers
+
+- Overall = the mean of the numeric dimension scores, rounded to 1 decimal. It is computed by the report builder script, never estimated by the model, so repeated runs agree.
+- Tiers: Must interview ≥ 4.3 | Worth interviewing 4.0–4.2 | Backup 3.6–3.9 | General < 3.6 | Not recommended = hard-gate failure or core-direction mismatch (regardless of score).
+
 ## Scoring rules
 
 - Every score needs a quoted excerpt with its source location. No evidence → "no direct evidence", scored low or "to verify".

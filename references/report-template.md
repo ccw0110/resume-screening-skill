@@ -1,67 +1,63 @@
-# Report Template — Resume Evaluation Report
+# Report Spec — Slim DOCX Report
 
-Produce the screening report in exactly this structure. All candidate data in this template is placeholder text.
+The report is a .docx file rendered by `scripts/build_report.py` from a JSON data file. Never deliver the report as Markdown text. Keep it slim: three parts only, no content repeated between parts.
 
-Header block:
+## Part 1 — Overview (HR decision page)
 
-| Item | Content |
-|---|---|
-| Role | (role name and direction) |
-| Hard gates | (education / years / location / salary cap / start date, as confirmed in Step 1) |
-| Date | (screening date) |
-| Batch | (number of resumes, directions) |
-| Method | Full read of every resume (OCR for image resumes); hard gates first, then 5-point dimension scoring with quoted evidence; timeline check and job-stability assessment per candidate |
+Header table: role, hard gates (as confirmed in Step 1), date, batch, method.
 
-## 1. Overview (HR decision page)
-
-Reading order for HR: risk, job stability, recommended action first; detail cards only when needed.
+One row per candidate:
 
 | Rank | Candidate | Direction | Years | Marital status | Overall | Tier | Risk | Job stability (verdict · basis) | Recommended action |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | A | … | 5 | not mentioned | 4.8 | Must interview | High | To verify — 6 overlapping "present" projects, per-job tenure not stated | Phone-check timeline and salary before booking the interview |
-| 2 | B | … | 8 | not mentioned | 4.7 | Must interview | Medium | Fairly stable — 8 years total, coherent thread over the last 3 years | Interview first; confirm salary expectation before booking |
 
-Tier bands: Must interview ≥ 4.3 | Worth interviewing 4.0–4.2 | Backup 3.4–3.9 | General ≤ 3.5 | Not recommended = hard-gate failure or core-direction mismatch.
+- Marital status: resume-stated value, or "not mentioned". Record only; never scored.
+- Overall and tier are filled in by the builder from the card scores (mean of numeric dimension scores; tiers per `scoring-rubric.md`). Do not hand-write a different number in the overview.
+- Stability cell = verdict + one-phrase factual basis (tenure, job changes, gaps, coherent/incoherent moves). "To verify" is a valid verdict.
+- Risk: High = integrity doubts (timeline contradictions, numbers without basis, unexplained gap > 12 months); Medium = salary over budget, gaps, weak match; Low = none of these.
 
-Risk levels: High = integrity doubts (timeline contradictions, numbers without basis); Medium = salary over budget, gaps, weak match; Low = no obvious risk.
+Then 2–4 batch conclusion lines: first choice per direction and why; who must be checked before an interview slot is spent; any dimension weak across the whole batch.
 
-Stability basis phrases must name the checkable fact (tenure length, number of job changes, gap, coherent or incoherent direction changes). "To verify" is a valid verdict when the resume lacks trajectory detail.
+## Part 2 — Candidate cards (one per candidate, decision-needs only)
 
-Batch conclusions (always write 2–4 lines): first choice per direction and why; who carries integrity doubts and must be checked before an interview slot is spent; which dimension was weak across the whole batch and needs a uniform interview probe.
+Fixed order, nothing more:
 
-## 2. HR quick view (top block of every candidate card)
+1. Hard-gate checklist table: one row per gate — Pass / Fail / Not mentioned + one-phrase basis.
+2. Risk flags (one line) and recommended action (one line).
+3. Info fields table: education/school; expected salary; start date; marital status (resume-stated, record only); source channel; pipeline status. Absent = "not mentioned".
+4. Timeline table: every education/employment segment with year–month start, end, duration. Then gap lines (between segments and the trailing gap to the screening date, in months) and timeline-check lines (each contradiction on its own line). Stability is judged from this table only.
+5. Stability verdict with basis.
+6. Conclusion: 2–3 sentences — strongest point, fit, main weakness.
+7. Dimension scores as ONE line (e.g. "Business understanding 4 | Communication 3 | …"). Scores marked "to verify" are excluded from the overall.
+8. Key evidence: at most 4 quoted excerpts — only the ones that decided the outcome (strongest strengths, decisive doubts). Full per-dimension evidence tables belong to an optional appendix for shortlisted candidates, produced only on request.
+9. Doubts; phone-screen checklist; must-ask interview questions (2–3) — one line each, semicolon-separated.
 
-Hard-gate checklist, one row per gate:
+## Part 3 — Interview summary
 
-| Gate | Result | Basis |
-|---|---|---|
-| Direction match | Pass / Fail / Not mentioned | (one phrase) |
-| Years of experience | … | … |
-| Education | … | … |
-| Location | … | … |
-| Salary budget | … | … |
-| Start date | … | … |
+Table: candidate → must-ask questions. Plus batch notes (uniform probe for a batch-weak dimension; high-risk candidates are verified before interview slots are spent).
 
-Then: Risk flags: [level] one line per flag. Recommended action: one line (interview now / phone-check first / backup / hold / not recommended + reason).
+Closing note (printed by the builder): the report contains personal data for internal hiring use only; personal information such as marital status is recorded as stated and never scored; the report recommends, humans decide.
 
-## 3. Candidate review card
+## JSON schema for build_report.py
 
-Fixed order:
+Top level:
 
-1. HR quick view (section 2 above)
-2. Info card: education/school; expected salary; start date; marital status (resume-stated only, record only — never scored); source channel; pipeline status
-3. Career trajectory & stability: per-job rows (start–end / employer / title), gaps flagged; stability verdict with its basis in facts, or "to verify"
-4. Timeline check: first the segment table (every education/employment segment, year–month start and end, duration), then every gap in months — between segments and the trailing gap from the last segment's end to the screening date — then every contradiction as its own line (total-years mismatch, overlapping projects). A gap that is not in this table does not count as checked.
-5. Conclusion: 2–3 sentences — strongest point, fit with the role, main weakness
-6. Dimension scores: one row per dimension — score + quoted evidence with source location; "no direct evidence" where absent
-7. Doubts: one per line, each with how it will be checked
-8. Phone-screen checklist: everything the resume did not state plus items needing oral confirmation (reasons for leaving, job-search status, salary, start date)
-9. Must-ask interview questions: 2–3, aimed at the doubts and the "to verify in interview" items
+- `role`, `hard_gates`, `date`, `batch`: strings for the header table.
+- `overview`: array of `{rank, name, direction, years, marital, risk, stability, action}`. `overall` and `tier` may be omitted — the builder fills them from the matching card.
+- `conclusions`: array of strings (batch conclusions).
+- `cards`: array of card objects:
+  - `name`, `direction`, `years`: strings.
+  - `gates`: array of `[gate, result, basis]` rows.
+  - `risk_flags`, `action`, `stability`, `conclusion`: strings.
+  - `info`: array of `[field, value]` rows.
+  - `timeline`: array of `[segment, start, end, duration]` rows (year–month strings).
+  - `gaps`: array of strings, one per gap, with months.
+  - `timeline_notes`: array of strings, one per contradiction.
+  - `scores`: array of `[dimension, score]`; score is a number or "to verify".
+  - `key_evidence`: array of `[dimension, quoted excerpt with source location]`, at most 4.
+  - `doubts`, `phone_checklist`, `interview_questions`: arrays of strings.
+  - `overall`, `tier`: optional overrides; normally omitted (builder computes).
+- `interview_summary`: array of `[candidate, questions]`.
+- `batch_notes`: array of strings.
 
-## 4. Interview summary
-
-| Candidate | Must-ask questions |
-|---|---|
-| … | … |
-
-Plus: one uniform probe if a dimension was weak across the batch; a note that candidates with High risk are verified before interview slots are spent, and "to verify" stability cases are asked about reasons for leaving during the phone screen.
+See `references/example.md` for a worked miniature in this format.

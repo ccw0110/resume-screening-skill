@@ -50,11 +50,17 @@ Write this timeline table into the candidate's card. Assess stability and timeli
 
 ### Step 3 — Hard gates and vetoes first
 
+Before scoring, deduplicate: the same person may appear more than once (multiple files, multiple channels, an updated version). Match on name plus school/employer/phone fragment; merge duplicates into one card and note the sources.
+
+If a resume cannot be fully read (image resume with failed OCR, corrupted file), mark it "parse-limited": extract what is readable, mark everything else "to verify", and never score dimensions from unreadable content.
+
 Check hard gates before scoring. A candidate who fails a hard gate is not scored in detail; record which gate failed and stop there. Check veto items (especially timeline consistency: stated total years vs. job history vs. file name vs. overlapping "present" projects). Every contradiction found goes into the timeline check, verbatim.
 
 ### Step 4 — Score dimensions with evidence
 
-Score each dimension on a 5-point scale. Every score must be backed by a quoted excerpt from the resume (「」quotes) with its source location (section or project name). A dimension with no evidence in the resume is marked "no direct evidence" and scored low or "to verify" — never scored from impression or from the candidate's self-evaluation alone.
+Score each dimension on a 5-point scale using the anchors in `references/scoring-rubric.md`. Every score must be backed by a quoted excerpt from the resume (「」quotes) with its source location (section or project name). A dimension with no evidence in the resume is marked "no direct evidence" and scored low or "to verify" — never scored from impression or from the candidate's self-evaluation alone.
+
+Do not compute the overall score yourself. The report builder computes it as the mean of the numeric dimension scores (see Step 6), so the number is identical across runs.
 
 Numbers count only when both the metric's definition and its scale are given (e.g., accuracy with test-set size and method). A bare result number (100% accuracy, 95% interception) is flagged as a doubt, not credited.
 
@@ -74,16 +80,23 @@ Gap thresholds (from the Step 2 timeline table; internal and trailing gaps count
 
 Run the timeline check separately: total-years consistency, overlapping projects, gaps. List every contradiction as its own line.
 
-### Step 6 — Produce the report
+### Step 6 — Produce the report as a DOCX file
 
-Write the report exactly in the structure of `references/report-template.md`:
+The deliverable is a .docx file, never Markdown text in the chat. Assemble the report data as JSON following the schema in `references/report-template.md`, then render it:
 
-1. Overview (HR decision page): one row per candidate — rank, name, direction, years, marital status (as stated / "not mentioned"), overall score, tier, risk level, job stability (verdict + one-phrase basis), recommended action.
-2. Per-candidate HR quick view: hard-gate checklist (pass / fail / not mentioned per gate), risk flags, recommended action.
-3. Per-candidate review card: info card, trajectory & stability, timeline check, dimension scores with evidence, doubts, phone-screen checklist, must-ask interview questions.
-4. Interview summary: must-ask questions per finalist, plus any dimension that was weak across the whole batch and needs a uniform interview probe.
+    python3 scripts/build_report.py report-data.json 简历评估报告.docx
 
-Tiers: Must interview ≥ 4.3 | Worth interviewing 4.0–4.2 | Backup 3.4–3.9 | General ≤ 3.5 | Not recommended = hard-gate failure or core-direction mismatch. Adjust the bands per role if the user asks, but keep one band set for the whole batch.
+(Requires Python 3 with python-docx; if unavailable, install it or tell the user instead of falling back to Markdown.)
+
+Keep the report slim — HR reads it to make decisions, not to study. Exactly three parts:
+
+1. Overview (one page): one row per candidate — rank, name, direction, years, marital status (as stated / "not mentioned"), overall score, tier, risk level, job stability (verdict + one-phrase basis), recommended action. Plus 2–4 batch conclusion lines.
+2. One card per candidate, only what a decision needs: hard-gate checklist, risk flags, recommended action, info fields, the timeline table with gaps, stability verdict, one-line conclusion, dimension scores as a single line, key evidence (at most 4 items — only the decisive quotes), doubts, phone-screen checklist, must-ask interview questions.
+3. Interview summary table, plus a uniform probe if a dimension was weak across the batch.
+
+Do not repeat the same content in multiple parts: the overview carries conclusions only, the card carries the supporting facts. Full per-dimension evidence tables are not part of the standard report; produce them only as a separate appendix, and only for shortlisted candidates, when the user asks.
+
+Tiers: Must interview ≥ 4.3 | Worth interviewing 4.0–4.2 | Backup 3.6–3.9 | General < 3.6 | Not recommended = hard-gate failure or core-direction mismatch. Adjust the bands per role if the user asks, but keep one band set for the whole batch.
 
 Risk levels: High = integrity doubts (timeline contradictions, numbers without basis); Medium = salary over budget, gaps, weak match; Low = no obvious risk.
 
